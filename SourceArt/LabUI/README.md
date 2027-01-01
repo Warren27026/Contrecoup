@@ -31,3 +31,16 @@ La lecture est disponible pour X entre −504 et 431 et Y entre −1010 et −58
 - Sur Windows avec Segoe UI, exécuter `python Build_LabUI.py` avec Pillow installé. Chaque texture de l’interface contient quatre bandes égales, numérotées à partir de zéro. Les indices verticaux utilisés pour le compteur des archives sont 0, 1 et 2.
 - Exécuter `python Build_Cryo.py` avec Pillow et NumPy pour refaire la texture des bulles. Le matériau additif `M_Lab_Coolant` de `BP_Lab01` anime les six cuves sans collision.
 - Dans Unreal, réimporter les PNG modifiés depuis ce dossier dans les textures correspondantes de `/Game/ContreCoup/UI`. Les PNG générés sont ignorés par Git. Les fichiers Unreal contiennent les images nécessaires.
+
+## Réveil en cryostase
+
+La caméra CryoView de BP_Lab01 donne le point de vue initial. BP_LabHUD fait la transition vers la vue du joueur, anime les paupières puis affiche le message d’Anna après environ quatre secondes.
+
+- Espace passe le réveil et mène au message.
+- E ou Entrée ferme le message et rend le contrôle au joueur.
+- La tourelle reste en veille pendant la lecture. Elle reprend sa cadence après un court délai de sécurité.
+- Le tir de la tourelle est bleu. Le renvoi du joueur est orange.
+
+Le réveil se rejoue au lancement du niveau. Le message attend la confirmation du joueur, sans compte à rebours. La séquence dépend de la présence du laboratoire, du récepteur et de la tourelle dans ce niveau.
+
+Pour redessiner le message et les indications, exécuter `python Build_Wake.py` sur Windows avec Pillow, NumPy et la police Segoe UI. Réimporter ensuite les textures correspondantes dans `/Game/ContreCoup/UI` en conservant la compression UserInterface2D, le filtrage bilinéaire et l’absence de mipmaps.
